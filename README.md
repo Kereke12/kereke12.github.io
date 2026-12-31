@@ -14,4 +14,4 @@ M.S. in Business Intelligence candidate at Full Sail University (Aug 2026 - May 
 
 - LinkedIn: https://www.linkedin.com/in/torresderek
 - GitHub: https://github.com/Kereke12
-- Email: dtorres2@student.fullsail.edu
+- Email: dtorres2@student.fullsail.edu | kereke123@gmail.com
