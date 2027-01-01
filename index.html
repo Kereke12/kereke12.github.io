@@ -74,4 +74,207 @@
       background: #0a0e13;
     }
     .card-body { padding: 1.25rem; }
-    .
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .meta { color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    details.formulas {
+      margin-top: 0.85rem;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+    }
+    details.formulas summary {
+      cursor: pointer;
+      color: #86efac;
+      font-size: 0.85rem;
+      font-weight: 600;
+      list-style: none;
+    }
+    details.formulas summary::-webkit-details-marker { display: none; }
+    details.formulas summary::before { content: "▸ "; color: var(--accent); }
+    details.formulas[open] summary::before { content: "▾ "; }
+    .formula-list {
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .formula-list code {
+      display: block;
+      margin-top: 0.2rem;
+      padding: 0.4rem 0.6rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #e6edf3;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .list-card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .list-card .sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 0.4rem; }
+    .list-card p { color: var(--muted); font-size: 0.9rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer em { display: block; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">M.S. Student • Full Sail University</div>
+      <h1>Derek Torres</h1>
+      <p class="tagline">Turning raw data into decisions — Business Intelligence & Data Analytics Capstone Portfolio</p>
+      <div class="pills">
+        <span class="pill">Power BI</span>
+        <span class="pill">Power Query</span>
+        <span class="pill">Star Schema</span>
+        <span class="pill">Bayesian Risk</span>
+        <span class="pill">ML Diagnostics</span>
+        <span class="pill">XAI</span>
+        <span class="pill">Excel</span>
+        <span class="pill">SQL & DAX (Coursework)</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/torresderek" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/Kereke12" target="_blank">GitHub</a>
+        <a class="btn" href="mailto:kereke123@gmail.com">Email Me</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Featured NVIDIA Capstone Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="peer-audit.jpg" alt="Semiconductor Sector Peer Audit Dashboard" />
+          <div class="card-body">
+            <div class="meta">Power BI • Power Query • Star Schema • Key Influencers</div>
+            <h3>Semiconductor Sector Peer Audit (NVIDIA & 9 Peers, 2021–2026)</h3>
+            <p>Merged 10 Nasdaq CSVs in Power Query, wired 1:* Star Schema relationships, benchmarked 5-year CAGR by podium retention status (AVGO 38.92%, NVDA 33.86%), built a dual-axis price vs. trading volume combo chart, and ran Power BI Key Influencers (+0.14 CAGR = 33.60x Top-3 lift; Peak Volume Spike &gt; 1.20).</p>
+            <div class="card-actions">
+              <a class="btn sm primary" href="./Torres_D_3-3_ProjectMarket_Recognition_ExcelSheet.xlsx" download>⬇ Download Excel Workbook (.xlsx)</a>
+            </div>
+            <details class="formulas">
+              <summary>View Excel Formulas & Retention Math</summary>
+              <div class="formula-list">
+                <div>5-Year CAGR:<code>=(D2/C2)^(1/5)-1</code></div>
+                <div>Peer Growth Rank:<code>=RANK(E2,$E$2:$E$11,0)</code></div>
+                <div>Podium Retention Status:<code>=IF(AND(I2="Yes",J2="Yes"),"Retained",IF(I2="Yes","Dropped",IF(J2="Yes","New Entrant","Non-Podium")))</code></div>
+                <div>Volume Spike Signal (&ge;1.30x):<code>=IF(E2&gt;=1.3,"High Institutional Accumulation","Normal Institutional Flow")</code></div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="volatility-dashboard.jpg.png" alt="NVIDIA Technical Volatility and Key Influencers Dashboard" />
+          <div class="card-body">
+            <div class="meta">Power BI • Bollinger Bands • KPI Variance • ML Diagnostics</div>
+            <h3>NVIDIA (NVDA) Technical Volatility & Key Influencers Dashboard</h3>
+            <p>Analyzed NVIDIA daily closing price against 20-day Bollinger Bands (±2 SD dynamic support and resistance) paired with KPI variance cards (20-Day SMA 144.63, Upper Band 149.50, Lower Band 139.75 vs. latest close 148.65) and Power BI Key Influencers driver analysis.</p>
+            <div class="card-actions">
+              <a class="btn sm primary" href="./Torres_D-4-3-Project%20Strategic%20Synthesis%20%26%20Risk%20Management.xlsx" download>⬇ Download Excel Workbook (.xlsx)</a>
+            </div>
+            <details class="formulas">
+              <summary>View Excel Formulas & Bollinger Bands Math</summary>
+              <div class="formula-list">
+                <div>20-Day SMA (Middle Band — $144.63):<code>=AVERAGE(E2:E21)</code></div>
+                <div>20-Day Population Std Dev:<code>=STDEV.P(E2:E21)</code></div>
+                <div>Upper Band / Resistance (+2 SD — $149.50):<code>=G21+(2*H21)</code></div>
+                <div>Lower Band / Support (-2 SD — $139.75):<code>=G21-(2*H21)</code></div>
+                <div>Bollinger Bandwidth (6.74% Volatility):<code>=(I21-J21)/G21</code></div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="gtc-bayesian.jpg" alt="NVIDIA GTC Cohort Analysis and Bayesian Conversion Modeling" />
+          <div class="card-body">
+            <div class="meta">Power BI • Bayesian Inference • Cohort Segmentation</div>
+            <h3>NVIDIA GTC Cohort Analysis & Bayesian Conversion Modeling</h3>
+            <p>Segmented 1,000 enterprise GTC registrants across 4 technical cohorts and applied Bayesian inference to update lead conversion probability from 15.0% to 55.3% conditioned on technical workshop completion.</p>
+            <div class="card-actions">
+              <a class="btn sm primary" href="./Torres_Derek_2.3_BayesianAnalysis.xlsx" download>⬇ Download Excel Workbook (.xlsx)</a>
+            </div>
+            <details class="formulas">
+              <summary>View Excel Formulas & Bayesian Inference Math</summary>
+              <div class="formula-list">
+                <div>Total Workshop Probability P(S) = 0.19 (19.0%):<code>=(0.70 * 0.15) + (0.10 * 0.85)</code></div>
+                <div>Posterior Buyer Given Workshop P(B | S) = 55.3%:<code>=(0.70 * 0.15) / 0.19</code></div>
+                <div>Posterior Non-Buyer Given Workshop P(B' | S) = 44.7%:<code>=(0.10 * 0.85) / 0.19</code></div>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="two-col">
+        <div class="list-card">
+          <h3>M.S. in Business Intelligence</h3>
+          <div class="sub">Full Sail University • Aug 2026 – May 2027</div>
+          <p>NVIDIA Corporation capstone focusing on Star Schema modeling, Power BI ML diagnostics, Bayesian risk modeling, and executive data storytelling.</p>
+        </div>
+        <div class="list-card">
+          <h3>B.S. in Media Communications</h3>
+          <div class="sub">Full Sail University • Oct 2020 – Sep 2023</div>
+          <p>Digital media strategy, web writing, SEO foundations, UX content strategy, and analytics reporting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Experience</h2>
+      <div class="two-col">
+        <div class="list-card">
+          <h3>EnforceTheSport</h3>
+          <div class="sub">Social Media Content Creation • Remote • Nov 2024 – Feb 2025</div>
+          <p>Produced Meta graphics, video, and story campaigns using Canva and Adobe Creative Cloud.</p>
+        </div>
+        <div class="list-card">
+          <h3>Crypto Tutors</h3>
+          <div class="sub">Social Media Marketing Intern • Remote • Mar 2022 – Aug 2023</div>
+          <p>Managed content calendars, Facebook Ads Manager workflows, and cross-functional marketing collaboration.</p>
+        </div>
+        <div class="list-card">
+          <h3>Smith Learning Services LLC</h3>
+          <div class="sub">Social Media Marketing Intern • Remote • Mar 2020 – Jun 2022</div>
+          <p>Supported market research, Google Analytics performance reporting, and team alignment.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <em>New NVIDIA capstone dashboards, Power BI models, and analytics case studies are added as my M.S. coursework progresses through May 2027.</em>
+      Open to remote Business Intelligence, Data Analytics & Marketing Analytics internships. • © 2026 Derek Torres
+    </footer>
+  </div>
+</body>
+</html>
